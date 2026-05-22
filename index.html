@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLARK ATHLETE• Gym Wear</title>
+    <style>
+        :root { --primary: #e63939; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0f0f0f; color: white; }
+
+        header {
+            background: #111; 
+            padding: 1.2rem 5%; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100;
+        }
+        .logo { font-size: 2.5rem; font-weight: 900; }
+        .logo span { color: #e63939; }
+
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), 
+                        url('men-tank1.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero h1 { font-size: 4rem; }
+
+        .section { padding: 60px 5%; }
+        .section-title { text-align: center; font-size: 2.8rem; margin-bottom: 3rem; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .product-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .product-card img { 
+            width: 100%; 
+            height: 340px; 
+            object-fit: cover; 
+        }
+        .product-info { padding: 20px; }
+        .price { color: #e63939; font-size: 1.5rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">CLARK<span>ATHLETE•</span></div>
+    </header>
+
+    <section class="hero">
+        <div><h1>MEN'S COLLECTION</h1></div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">MEN'S COLLECTION</h2>
+        
+        <h3 style="text-align:center; margin:40px 0 25px;">Tops</h3>
+        <div class="grid" id="men-tops"></div>
+
+        <h3 style="text-align:center; margin:70px 0 25px;">Pants & Bottoms</h3>
+        <div class="grid" id="men-pants"></div>
+    </section>
+
+    <script>
+        const menTops = [
+            {name: "Full Sleeve Batman", price: 59, img: "batman1.jpg.jpeg"},
+            {name: "Full Sleeve Spider", price: 59, img: "spider1.jpg.jpeg"},
+            {name: "Half Sleeve Batman", price: 49, img: "batman2.jpg.jpeg"}
+        ];
+
+        const menPants = [
+            {name: "Linen Comfort Pants", price: 69, img: "pants1.jpg.jpeg"},
+            {name: "Men Tank", price: 45, img: "tank1.jpg.jpeg"}
+        ];
+
+        function createCard(product) {
+            return `<div class="product-card">
+                        <img src="${product.img}" alt="${product.name}">
+                        <div class="product-info">
+                            <h3>${product.name}</h3>
+                            <p class="price">$${product.price}</p>
+                        </div>
+                    </div>`;
+        }
+
+        window.onload = function() {
+            document.getElementById('men-tops').innerHTML = menTops.map(createCard).join('');
+            document.getElementById('men-pants').innerHTML = menPants.map(createCard).join('');
+        };
+    </script>
+</body>
+</html>
